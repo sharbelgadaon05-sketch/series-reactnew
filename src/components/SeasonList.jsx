@@ -10,12 +10,17 @@ function SeasonList({ seasons }) {
         </p>
       )}
 
-      {seasons.length &&
+      {seasons.length > 0 &&
         seasons.map((season) => (
-          <div className="season" key={season.number}>
+
+          <div
+            className="season"
+            key={season.number}
+          >
 
             <h3 className="season__title">
-              עונה {season.number} · {season.episodes.length} פרקים
+              עונה {season.number} ·
+              {season.episodes.length} פרקים
             </h3>
 
             <ul className="episode-list">
@@ -32,7 +37,8 @@ function SeasonList({ seasons }) {
             </ul>
 
           </div>
-        ))}
+        ))
+      }
 
     </div>
   );
